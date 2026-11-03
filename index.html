@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Age calculator</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Redaction+35:ital,wght@0,400;0,700;1,400&display=swap");
+
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html {
+        font-family:
+          "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #0f172a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .main {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        max-width: 450px;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 25px 12px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        margin: 20px;
+      }
+
+      h1 {
+        color: #fff;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+      }
+
+      h1 span {
+        background: linear-gradient(to right, #29e, #989898);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .input-container {
+        margin-bottom: 30px;
+        text-align: left;
+      }
+
+      label {
+        display: block;
+        color: #ccc;
+        font-size: 14px;
+        margin-bottom: 8px;
+        margin-left: 5px;
+      }
+
+      input[type="date"] {
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.2);
+        color: #fff;
+        font-size: 16px;
+        outline: none;
+        transition: 0.4s ease;
+        color-scheme: dark;
+      }
+      input[type="date"]:focus {
+        border-color: white;
+        box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        color: #fff;
+        background: linear-gradient(to right, #29e, #989898);
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0, 210, 255, 0.5);
+        transition: 0.6s ease;
+        border-radius: 12px;
+        font-size: 16px;
+      }
+      button:hover {
+        transform: translateY(-2px);
+      }
+      button:active {
+        transform: translateY(0);
+      }
+
+      .result-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        gap: 10px;
+      }
+
+      .result-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid #ddd;
+        padding: 15px 10px;
+        border-radius: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .result-card span {
+        display: block;
+      }
+
+      .number {
+        font-size: 42px;
+        color: #29e;
+      }
+
+      .label {
+        color: #fff;
+        font-size: 16px;
+        font-weight: 400;
+      }
+
+      #day-name {
+        color: #29e;
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      footer {
+        margin-top: 40px;
+        color: #fff;
+        font-size: 18px;
+      }
+
+      footer span {
+        font-size: 22px;
+        color: #29e;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <h1>Age <span>Calculator</span></h1>
+
+      <div class="input-container">
+        <label for="date-input">Select your Birth day</label>
+        <input type="date" id="date-input" />
+        <p id="day-name">day selected</p>
+      </div>
+
+      <button id="calculate-btn">Calculate</button>
+      <div class="result-container">
+        <!--year card-->
+        <div class="result-card">
+          <span id="years" class="number">--</span>
+          <span class="label">years</span>
+        </div>
+        <!--month card-->
+        <div class="result-card">
+          <span id="months" class="number">--</span>
+          <span class="label">months</span>
+        </div>
+        <!--day card-->
+        <div class="result-card">
+          <span id="days" class="number">--</span>
+          <span class="label">days</span>
+        </div>
+      </div>
+
+      <footer>
+        <p>built by <span>Leo</span></p>
+      </footer>
+    </div>
+
+    <script>
+      const dateInput = document.getElementById("date-input");
+      const calculateBtn = document.getElementById("calculate-btn");
+      const Years = document.getElementById("years");
+      const Months = document.getElementById("months");
+      const Days = document.getElementById("days");
+      const dayName = document.getElementById("day-name");
+
+      const calculateAge = function (dob) {
+        let currentDate = new Date();
+        let userDod = new Date(dob);
+
+        let year = currentDate.getFullYear() - userDod.getFullYear();
+        let month = currentDate.getMonth() - userDod.getMonth();
+        let day = currentDate.getDate() - userDod.getDate();
+
+        if (day < 0) {
+          --month;
+          day =
+            day +
+            new Date(
+              currentDate.getFullYear(),
+              currentDate.getMonth(),
+              0,
+            ).getDate();
+        }
+
+        if (month < 0) {
+          --year;
+          month = month + 12;
+        }
+
+        Years.innerText = year;
+        Months.innerText = month;
+        Days.innerText = day;
+      };
+
+      calculateBtn.addEventListener("click", function () {
+        let inputD = dateInput.value;
+        if (!inputD) {
+          alert("please select your age");
+          return;
+        }
+
+        calculateAge(inputD);
+
+        let selectedDate = new Date(inputD);
+
+        dayName.innerText = selectedDate.toLocaleDateString("en-US", {
+          weekday: "long",
+        });
+      });
+    </script>
+  </body>
+</html>
